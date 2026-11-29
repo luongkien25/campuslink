@@ -4,11 +4,11 @@ Demo đi theo tình huống tổ chức một sự kiện: **đơn vị tạo ch
 
 **Cách demo đã thống nhất:** dùng một laptop chung khi bảo vệ, **đến phần ai thì người đó tự thao tác và tự nói**. TV1 Kiên phụ trách mạng và phân quyền; TV2 Hoàng phụ trách monitoring, autoscaling và failover; TV3 Huy phụ trách portal và dữ liệu; TV4 Toàn phụ trách bằng chứng vận hành, chi phí và hỗ trợ quét QR. TV4 giữ giờ khi không trình bày.
 
-**Thứ tự chuẩn bị tối 27/11:** từng người **chốt kịch bản phần mình trước → tự tập trên laptop của mình → gửi kết quả và điều chỉnh**. Không yêu cầu TV1 thao tác thay các phần khác. Trước buổi bảo vệ 30/11, ráp một lượt 10–15 phút trên laptop chung để tập bàn giao bàn phím/cửa sổ. Các phép thử trên cụm dùng chung phải đăng ký lượt để không phát tải hoặc failover chồng nhau.
+**Cập nhật chuẩn bị 29/11:** dùng luôn kịch bản đề xuất theo [hướng dẫn TV1](https://github.com/luongkien25/campuslink/issues/104#issuecomment-7254672435), từng người tự tập phần mình và gửi kết quả hoặc bước vướng. Trước buổi bảo vệ 30/11, ráp một lượt 10–15 phút trên laptop chung để tập bàn giao bàn phím/cửa sổ. Các phép thử trên cụm dùng chung phải đăng ký lượt để không phát tải hoặc failover chồng nhau.
 
-**Trạng thái:** timeline bên dưới là khung để từng chủ phần chốt, chưa phải kịch bản đã được họ xác nhận. [Bộ script](../../ops/demo/) đã bổ sung bản chạy theo tài khoản thành viên và kiểm thử offline; chưa kiểm end-to-end trên cụm. Cụm đang tắt theo TV1, nên chưa cài bộ mới lên Host A.
+**Trạng thái theo phản hồi 29/11:** bộ Linux dùng chung đã cài trên Host A; lượt kiểm TV1 lúc 17:36–17:37 giờ VN đạt 8 PASS/0 FAIL. [TV4](https://github.com/luongkien25/campuslink/issues/104#issuecomment-7256432251) đã kiểm live baseline, HTTPS, redirect và probe ngắn, chưa dừng VM. [TV3](https://github.com/luongkien25/campuslink/issues/104#issuecomment-7256343920) đã chốt portal/storage, đăng ký thử 00:00–00:30 ngày 30/11 nhưng chưa gửi kết quả bộ mới. TV2 chưa phản hồi tại #104. Chưa xác nhận đã diễn tập end-to-end tải/autoscaling/failover; kiểm trạng thái cụm và đăng ký lượt trước khi dùng.
 
-## Chốt kịch bản từng phần trước khi thử
+## Góp ý kịch bản và gửi kết quả từng phần
 
 Mỗi người comment trong [issue 104](https://github.com/luongkien25/campuslink/issues/104), hoặc đề xuất sửa trực tiếp phần mình trong PR 103, theo mẫu:
 
@@ -22,7 +22,7 @@ Dữ liệu/tài khoản/file/script cần chuẩn bị: ... (không đưa secre
 Sau khi chốt: tự tập lúc ..., cần lượt cloud hay chỉ laptop ...
 ```
 
-Chưa rõ bước bấm, output hoặc thời lượng thì sửa kịch bản trước. Việc đọc script hoặc chạy `help` có thể làm ngay; thử có tải/thay đổi trạng thái chỉ làm sau khi chốt phạm vi và lượt sử dụng cụm. Hướng dẫn lấy script và dùng tài khoản riêng ở [hướng dẫn script](huong-dan-script.md).
+Dùng kịch bản đề xuất để tiếp tục chuẩn bị, không chờ mỗi người viết lại một bản riêng. Chưa rõ bước bấm, output hoặc thời lượng thì báo bước đó. Việc đọc script hoặc chạy `help` có thể làm ngay; thử có tải/thay đổi trạng thái chỉ làm sau khi chốt phạm vi và lượt sử dụng cụm. Hướng dẫn lấy script và dùng tài khoản riêng ở [hướng dẫn script](huong-dan-script.md).
 
 ## Phạm vi và bằng chứng hiện có
 
@@ -85,6 +85,8 @@ TV3 cùng TV1 chuẩn bị trước giờ bấm đồng hồ:
 
 TV4 chuẩn bị video ở ổ máy trình chiếu, không phụ thuộc tải file từ mạng lúc demo. Clip portal `08-tv3-portal-1651Z.mp4` ngày 23/11 dài 4:14 có luật thiết bị, PDF, check-in và CSV; chọn trước các đoạn ngắn cần dùng, không mở cả clip rồi tìm cảnh. Với autoscaling, chuẩn bị cả chiều tăng và chiều giảm, ghi rõ ngày quay.
 
+Mốc trong bản dựng do TV4 xác nhận: `seg03b_tv3_portal.mp4` có luật thiết bị 0:00–0:42, PDF 0:42–1:12, check-in 1:12–1:40, CSV 1:40–1:58. `seg05_tv2_6b7b.mp4` có scale-out 0:00–1:04 và scale-in từ 1:05. Đây là mốc của bản dựng, không áp sang file gốc hoặc bản ghép. TV4 còn cần xác nhận đã chép và thử phát đúng file trên laptop chung. Đoạn scale-in dài khoảng 54 giây, phải cắt chọn cảnh hoặc tăng tốc đã thử để vừa khung 45 giây.
+
 ## Request được gửi từ đâu
 
 TV2 tự gõ `d load-start <slug-moi> 420` **trong phiên SSH user `tv2` trên Host A**; wrapper khởi động ApacheBench (`ab`) trên Host A. Khi tự tập, TV2 điều khiển từ laptop riêng; hôm bảo vệ TV2 dùng laptop chung. `load-start` và `load-stop` phải dùng cùng Linux user vì PID/log nằm trong thư mục riêng của user đó.
@@ -141,13 +143,15 @@ Thay `<slug-moi>` bằng mã link thật vừa tạo, dùng cùng mã ở Host A
 | 4:00–4:40 | TV1 | `d hm5` khi phép thử đã sẵn sàng; nếu chưa thì evidence IAM/RBAC | IAM Role; dry-run được phép volume A, bị chặn volume B; reader bị từ chối ghi. Phân biệt quyền hạ tầng với quyền đơn vị trong portal |
 | 4:40–6:00 | TV2 | Host A: `d watch 10`; Ctrl+C khi cần | CPU/ALARM → Heat → VM/member ONLINE. “Đây là autoscaling cụm Shlink 2→3. Portal là stack riêng.” Chỉ kết luận scale-out khi thấy member mới ONLINE |
 | 6:00–6:25 | TV2 | `d load-stop`, `d hm7`, `d alarm-off`; TV2 xác nhận sau update | Lưu metric/history; hai alarm disabled, action trống trước failover. Nếu chưa xác nhận thì chưa dừng App A |
-| 6:25–7:50 | TV4 rồi TV2 | TV4 bấm laptop `.\ops\demo\demo-laptop.ps1 failover <slug-moi> 90`, giao TV2 chạy `d fail-stop`, rồi `d fail-start` trong phiên `tv2` | App A lỗi, member còn lại phục vụ, HTTP thực tế được ghi; App A khôi phục. Nếu còn VM scale-out thì số member có thể là 3→2 trong lúc A dừng |
+| 6:25–7:50 | TV4 rồi TV2 | TV4 bấm laptop `.\ops\demo\demo-laptop.ps1 failover <slug-moi> 75`; có mẫu đầu rồi giao TV2 chạy `d fail-stop`, rồi `d fail-start` trong phiên `tv2` | App A lỗi, member còn lại phục vụ, HTTP thực tế được ghi; App A khôi phục. Nếu còn VM scale-out thì số member có thể là 3→2 trong lúc A dừng |
 | 7:50–8:35 | TV4 và TV2 | Video scale-in đã tua sẵn; TV2 theo dõi App A nếu còn khôi phục | “Đây là bản ghi ngày …, sau giảm tải cụm tự thu về 2 app.” Nếu đã dùng video autoscaling thì rút cảnh để không lặp |
 | 8:35–9:10 | TV4 | Một cảnh evidence vận hành nâng cao đã chọn | Tóm tắt restore trên bản sao, báo cáo chaos và CI quét bảo mật; chỉ số đúng phạm vi, có tài liệu mở sâu khi hỏi |
 | 9:10–9:40 | TV4 | Bảng chi phí có nguồn/ngày, ảnh đã che | Tách dự toán 730 giờ, actual, forecast và credit; không chạy unittest hoặc đọc số cũ từ `hm8` |
 | 9:40–10:00 | TV1 | Sơ đồ hoặc ma trận hạng mục ngắn | “Nhóm vừa đi từ chiến dịch, QR và check-in tới dữ liệu, quyền truy cập và cụm lõi tự mở rộng; chiều thu hẹp và các phép thử sâu có bằng chứng ghi trước.” |
 
 Hai mốc TV4 báo riêng cho nhóm: **5:45** để quyết định phần autoscaling, **9:40** để chốt. Đến 5:45 mà high chưa ALARM thì chuẩn bị video; đến 6:00 chưa có member mới ONLINE thì chuyển phương án video. Không chờ thêm để vượt giờ.
+
+Probe laptop quan sát tối đa 75 giây. Không gửi thêm request khi phần thời gian còn lại không đủ timeout thông thường 4 giây; script báo `No new probe` và tổng số mẫu thực tế. Khoảng cuối không lấy mẫu không phải bằng chứng HTTP thành công; mọi mẫu lỗi đã thu vẫn được giữ và trả mã lỗi.
 
 ## Thao tác và lời nói phần portal
 

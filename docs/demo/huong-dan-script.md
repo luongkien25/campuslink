@@ -1,6 +1,6 @@
 # Script để từng thành viên tự tập demo CampusLink
 
-**Chốt kịch bản phần mình trước trong [issue 104](https://github.com/luongkien25/campuslink/issues/104), sau đó mới tự thử và gửi kết quả.** Mỗi người dùng laptop riêng tối nay. Khi bảo vệ dùng một laptop chung, đến phần ai thì người đó tự bấm và tự nói. [Kịch bản chung](kich-ban-demo-bao-ve-10-phut.md) là khung ghép các phần.
+**Dùng kịch bản đề xuất theo [hướng dẫn TV1 ngày 29/11](https://github.com/luongkien25/campuslink/issues/104#issuecomment-7254672435), tự tập phần mình và gửi kết quả hoặc bước vướng vào issue 104.** Không chờ mỗi người viết lại kịch bản riêng. Khi bảo vệ dùng một laptop chung, đến phần ai thì người đó tự bấm và tự nói. [Kịch bản chung](kich-ban-demo-bao-ve-10-phut.md) là khung ghép các phần.
 
 ## Lấy bản script trên laptop
 
@@ -25,11 +25,13 @@ Trong thư mục repo:
 ```powershell
 .\ops\demo\demo-laptop.ps1 pre
 .\ops\demo\demo-laptop.ps1 app <slug-mau>
-.\ops\demo\demo-laptop.ps1 failover <slug-mau> 90
+.\ops\demo\demo-laptop.ps1 failover <slug-mau> 75
 .\ops\demo\demo-laptop.ps1 hm8
 ```
 
 Thay `<slug-mau>` bằng mã thật, không chép nguyên dấu ngoặc. `pre` kiểm HTTPS Shlink, Web Client và portal health; `app` thêm redirect 302/API thiếu key 401. `failover` quan sát trong khung thời gian bằng request HTTPS, bất kỳ mẫu lỗi nào đều trả mã lỗi và được in ra. `hm8` đọc các dòng chi phí gần nhất và chỉ vị trí ảnh có ngày; không coi chúng là bảng actual đã hoàn chỉnh. TV4 đối chiếu trước khi nói. Tham số `-Domain` và `-RepoRoot` dùng khi cần đổi domain/vị trí repo.
+
+Theo góp ý live TV4 ngày 29/11, probe không bắt đầu mẫu tiếp theo nếu thời gian còn lại dưới ngân sách request thông thường 4 giây. Script in `No new probe`, giữ số mẫu và lỗi thật đã thu; không tính khoảng chưa quan sát thành PASS. Lượt ngắn dưới 4 giây vẫn cho phép một mẫu đầu với timeout nằm trong khung đã yêu cầu. Phần sửa này chạy trên laptop, không cần cài lại bộ Linux trên A. Có thể dùng tên ngắn `.\ops\demo\demo.ps1 check/web/watch/cost` tương ứng `pre/app/failover/hm8`; các tham số còn lại giữ nguyên.
 
 ## Lệnh cloud theo từng tài khoản
 
@@ -76,7 +78,7 @@ d cleanup
 
 ## Cài bộ dùng chung khi cloud bật
 
-**Trạng thái lúc chuẩn bị:** cụm đang tắt theo TV1, chưa cài/kiểm quyền thực tế trên Host A. Cần bật theo runbook trước khi SCP; việc cài dưới đây chỉ thêm file, không bật alarm, phát tải hoặc dừng VM.
+**Trạng thái có ngày:** [TV1 đã cài và kiểm bộ dùng chung](https://github.com/luongkien25/campuslink/issues/104#issuecomment-7254672435) ngày 29/11 lúc 17:36–17:37 giờ VN, đạt 8 PASS/0 FAIL; `tv2/tv3/tv4` đọc được script. Dùng bản đang cài trên A, không cài đè bằng clone cũ. Chỉ dùng quy trình cài bên dưới khi TV1 chủ động cập nhật bộ Linux. Trước mỗi lượt vẫn kiểm baseline hiện tại; lượt kiểm cũ không thay xác nhận đã tập portal/tải/autoscaling/failover.
 
 TV1 thực hiện từ repo trên laptop:
 
