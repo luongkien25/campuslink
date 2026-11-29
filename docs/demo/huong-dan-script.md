@@ -74,6 +74,8 @@ d cleanup
 
 Đây là trình tự để chủ phần chốt, không phải lệnh chạy toàn bộ ngay sau khi clone. File env riêng giữ mode 600, không tải lên repo/issue. ID tài nguyên mặc định lấy từ inventory hiện có, TV2 phải đối chiếu trước khi đổi trạng thái. Nếu còn 3 member, đưa về baseline theo quy trình Heat đã thống nhất rồi kiểm lại; `cleanup` chỉ kiểm, không tự scale-in/tắt alarm/bật VM.
 
+Chưa có env thật thì dùng [hướng dẫn tạo lại env và preview](chuan-bi-env-alarm.md). Helper tạo file mới từ policy hiện tại, không bật alarm; không cần tìm lại env tạm ngày 21/11 đã xóa. Chỉ chạy `alarm-on` với đường dẫn thật sau khi helper PASS và lượt vận hành đã được xác nhận.
+
 `load-start` và `load-stop` phải dùng cùng user. Tải chạy trên Host A, log/PID riêng tại `~/.local/state/campus-demo/`; không tự dừng tiến trình của người khác. Giữ log làm bằng chứng. Không phát tải vào fixture cũ `tv4fix1`.
 
 ## Cài bộ dùng chung khi cloud bật
